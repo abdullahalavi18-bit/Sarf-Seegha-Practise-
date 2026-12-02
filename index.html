@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>علمِ صرف — صیغہ لکھیں، جواب پائیں</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap">
+<style>
+:root{--bg:#f2f4f9;--card:#fff;--ink:#1b2350;--mute:#5b6285;--line:#d5d9e8;--root:#0b7a66;--hi:#fff6dc;--btn:#1b2350;--btnt:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10142b;--card:#1a1f3d;--ink:#e8ebfa;--mute:#9aa2cc;--line:#2d3466;--root:#4fd1b5;--hi:#2a2740;--btn:#e8ebfa;--btnt:#10142b}}
+:root[data-theme="dark"]{--bg:#10142b;--card:#1a1f3d;--ink:#e8ebfa;--mute:#9aa2cc;--line:#2d3466;--root:#4fd1b5;--hi:#2a2740;--btn:#e8ebfa;--btnt:#10142b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Geeza Pro","Segoe UI",serif;line-height:1.9;font-size:18px}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:28px;margin:8px 0 2px}
+.sub{color:var(--mute);margin:0 0 20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+label{display:block;font-size:15px;color:var(--mute);margin-bottom:2px}
+select,input{width:100%;font:inherit;font-size:19px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input{text-align:center;letter-spacing:6px}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--root);outline-offset:2px}
+.formula{margin:16px 0;padding:12px 16px;border-inline-start:4px solid var(--root);background:var(--card);border-radius:0 8px 8px 0}
+.formula p{margin:2px 0}
+.formula .e{direction:ltr;text-align:right;font-family:"Cambria Math","Segoe UI Symbol",serif}
+.wrap{overflow-x:auto;margin-top:6px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{padding:8px 12px;text-align:center;border-bottom:1px solid var(--line)}
+th{font-size:15px;color:var(--mute);font-weight:700;background:var(--bg)}
+td:first-child,th:first-child{text-align:right}
+tr:last-child td{border-bottom:0}
+.bab small{display:block;color:var(--mute);font-size:14px;line-height:1.4}
+.p1{font-size:22px}
+.p2{font-size:26px;font-weight:700}
+.r{color:var(--root)}
+tr.hi td{background:var(--hi)}
+tr.hi td:first-child{box-shadow:inset -4px 0 0 var(--root)}
+.note{margin-top:18px;padding:12px 16px;border:1px dashed var(--line);border-radius:8px;color:var(--mute);font-size:16px}
+.err{padding:18px;text-align:center;color:var(--mute)}
+.roots{display:flex;gap:8px}.roots input{letter-spacing:0;padding:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.chips button{font:inherit;font-size:16px;padding:2px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer}
+.chips button:hover{background:var(--hi)}
+.qm{margin:14px 0 0;color:var(--mute);font-size:16px}
+.bl{color:var(--mute);font-weight:400}
+@media (max-width:480px){body{font-size:17px}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<main>
+<h1>علمِ صرف — صیغہ لکھیں، جواب پائیں</h1>
+<p class="sub">صیغہ، گردان چنیں اور زیرو کالم لکھیں؛ تمام ابواب میں نتیجہ فوراً سامنے آ جائے گا۔</p>
+
+<section class="panel grid" aria-label="ان پٹ">
+  <div><label for="sg">C₁ — صیغہ</label><select id="sg"></select></div>
+  <div><label for="gd">C₂ — گردان</label><select id="gd">
+    <option value="0">ماضی معروف</option><option value="1">مضارع معروف</option></select></div>
+  <div><label for="rt">C₀ — زیرو کالم (دیا گیا صیغہ)</label><input id="rt" value="آثرن" autocomplete="off"></div>
+</section>
+
+<section class="formula" aria-live="polite">
+  <p><b>حصہ اول:</b> C₄ (Part 1) = C₁ ⊕ C₂ ⊕ C₃ &nbsp;← وزن</p>
+  <p><b>حصہ دوم:</b> C₄ (Part 2) = H(C₄ Part 1) ⊕ L(C₀) &nbsp;← جواب</p>
+</section>
+
+<div id="out"></div>
+
+<p class="note">زیرو کالم میں وہ صیغہ لکھیں جو قاعدہ لگ کر آپ کو ملا ہے۔ ٹول ہر باب کے وزن پر حروف ترتیب سے رکھتا ہے اور وزن کی حرکات لگا دیتا ہے؛ جو حرف موجود نہ ہو اس کی جگہ «ـ» آتا ہے۔ ٹول کوئی قاعدہ نہیں لگاتا۔ اگر خالی جگہ آپ کی مرضی کی نہ ہو تو حرف کی جگہ _ لکھ کر خود متعین کریں (مثلاً آ_ثرن)۔ سبز حرف زیرو کالم کے ہیں اور زرد پٹی والی سطر سب سے زیادہ مطابقت رکھتی ہے۔</p>
+</main>
+
+<script>
+var a_="\u064E",u_="\u064F",i_="\u0650",s_="\u0652",sh="\u0651";
+var SG=["واحد مذکر غائب","تثنیہ مذکر غائب","جمع مذکر غائب","واحد مؤنث غائبہ","تثنیہ مؤنث غائبہ","جمع مؤنث غائبہ","واحد مذکر حاضر","تثنیہ مذکر حاضر","جمع مذکر حاضر","واحد مؤنث حاضرہ","تثنیہ مؤنث حاضرہ","جمع مؤنث حاضرہ","واحد متکلم","جمع متکلم"];
+var MS=[a_,a_+"ا",u_+"وا",a_+"ت"+s_,a_+"ت"+a_+"ا",s_+"ن"+a_,s_+"ت"+a_,s_+"ت"+u_+"م"+a_+"ا",s_+"ت"+u_+"م"+s_,s_+"ت"+i_,s_+"ت"+u_+"م"+a_+"ا",s_+"ت"+u_+"ن"+sh+a_,s_+"ت"+u_,s_+"ن"+a_+"ا"];
+var DS=[u_,a_+"ان"+i_,u_+"ون"+a_,u_,a_+"ان"+i_,s_+"ن"+a_,u_,a_+"ان"+i_,u_+"ون"+a_,i_+"ين"+a_,a_+"ان"+i_,s_+"ن"+a_,u_,u_];
+var PL=["ي","ي","ي","ت","ت","ي","ت","ت","ت","ت","ت","ت","أ","ن"];
+var B=[
+{n:"ثلاثی مجرد",k:"باب نَصَرَ يَنْصُرُ",pv:a_,p:function(f,a){return f+a_+a+a_},m:function(f,a){return f+s_+a+u_}},
+{n:"ثلاثی مجرد",k:"باب ضَرَبَ يَضْرِبُ",pv:a_,p:function(f,a){return f+a_+a+a_},m:function(f,a){return f+s_+a+i_}},
+{n:"ثلاثی مجرد",k:"باب فَتَحَ يَفْتَحُ",pv:a_,p:function(f,a){return f+a_+a+a_},m:function(f,a){return f+s_+a+a_}},
+{n:"ثلاثی مجرد",k:"باب سَمِعَ يَسْمَعُ",pv:a_,p:function(f,a){return f+a_+a+i_},m:function(f,a){return f+s_+a+a_}},
+{n:"ثلاثی مجرد",k:"باب كَرُمَ يَكْرُمُ",pv:a_,p:function(f,a){return f+a_+a+u_},m:function(f,a){return f+s_+a+u_}},
+{n:"ثلاثی مجرد",k:"باب حَسِبَ يَحْسِبُ",pv:a_,p:function(f,a){return f+a_+a+i_},m:function(f,a){return f+s_+a+i_}},
+{n:"مزید فیہ",k:"افعال",h:1,pv:u_,p:function(f,a){return "أ"+a_+f+s_+a+a_},m:function(f,a){return f+s_+a+i_}},
+{n:"مزید فیہ",k:"تفعیل",pv:u_,p:function(f,a){return f+a_+a+a_+sh},m:function(f,a){return f+a_+a+i_+sh}},
+{n:"مزید فیہ",k:"مفاعلہ",pv:u_,p:function(f,a){return f+a_+"ا"+a+a_},m:function(f,a){return f+a_+"ا"+a+i_}},
+{n:"مزید فیہ",k:"انفعال",pv:a_,p:function(f,a){return "ا"+i_+"ن"+s_+f+a_+a+a_},m:function(f,a){return "ن"+s_+f+a_+a+i_}},
+{n:"مزید فیہ",k:"افتعال",pv:a_,p:function(f,a){return "ا"+i_+f+s_+"ت"+a_+a+a_},m:function(f,a){return f+s_+"ت"+a_+a+i_}},
+{n:"مزید فیہ",k:"تفعل",pv:a_,p:function(f,a){return "ت"+a_+f+a_+a+a_+sh},m:function(f,a){return "ت"+a_+f+a_+a+a_+sh}},
+{n:"مزید فیہ",k:"استفعال",pv:a_,p:function(f,a){return "ا"+i_+"س"+s_+"ت"+a_+f+s_+a+a_},m:function(f,a){return "س"+s_+"ت"+a_+f+s_+a+i_}}
+];
+function gen(b,t,i,f,a,l,c){
+  var W=function(x){return c?(x?'<b class="r">'+x+'</b>':'<b class="bl">ـ</b>'):x};
+  var F=W(f),A=W(a),L=W(l);
+  if(t==0)return b.p(F,A)+L+MS[i];
+  return PL[i]+b.pv+b.m(F,A)+L+DS[i];
+}
+var LET=/[\u0621-\u063A\u0641-\u064A\u0671\u06A9\u06BE\u06C1\u06CC\u06D2]/;
+var NM={"\u06A9":"\u0643","\u06CC":"\u064A","\u06D2":"\u064A","\u0649":"\u064A","\u06C1":"\u0647","\u06BE":"\u0647"};
+function letters(s){var r=[];for(var k=0;k<s.length;k++){var c=s[k];if(c=="_"||c=="-")r.push("_");else if(LET.test(c))r.push(NM[c]||c)}return r}
+function parse(w){var u=[];for(var k=0;k<w.length;k++){var c=w[k];if(/[\u0621-\u064A\u0671]/.test(c))u.push({c:c,m:"",f:"فعل".indexOf(c)>-1});else if(u.length)u[u.length-1].m+=c}return u}
+function ok(x,u){if(x=="_"||u.f)return true;var H="اأإآء";return x==u.c||(H.indexOf(x)>-1&&H.indexOf(u.c)>-1)}
+function pt(x,u){if(u.f||x=="_")return 1;return(x==u.c||(x=="\u0622"&&u.c=="\u0623"))?3:2}
+function bp(u){return u.f?0:2}
+function align(U,X){
+  var n=U.length,m=X.length,S=[],j,i,s,v;
+  for(j=0;j<=n;j++)S[j]=[];
+  for(j=n;j>=0;j--)for(i=m;i>=0;i--){
+    if(i==m){S[j][i]=j==n?0:S[j+1][m]-bp(U[j]);continue}
+    if(j==n){S[j][i]=-5*(m-i);continue}
+    v=S[j+1][i]-bp(U[j]);
+    s=-5+S[j][i+1];if(s>v)v=s;
+    if(ok(X[i],U[j])){s=pt(X[i],U[j])+S[j+1][i+1];if(s>v)v=s}
+    S[j][i]=v;
+  }
+  var A=[];i=0;
+  for(j=0;j<n;j++){
+    if(i==m){A.push(null);continue}
+    var cur=S[j][i];
+    if(cur==S[j+1][i]-bp(U[j])){A.push(null);continue}
+    if(ok(X[i],U[j])&&cur==pt(X[i],U[j])+S[j+1][i+1]){A.push(X[i]);i++;continue}
+    i++;j--;
+  }
+  return {A:A,s:S[0][0]};
+}
+var BL='<b class="bl">\u0640</b>';
+var sg=document.getElementById("sg"),gd=document.getElementById("gd"),rt=document.getElementById("rt"),out=document.getElementById("out");
+SG.forEach(function(s,i){var o=document.createElement("option");o.value=i;o.textContent=(i+1)+"۔ "+s;sg.appendChild(o)});
+sg.value=5;
+function render(){
+  var i=+sg.value,t=+gd.value,X=letters(rt.value);
+  if(!X.length){out.innerHTML='<div class="panel err">زیرو کالم میں صیغہ لکھیں، مثلاً: آثرن</div>';return}
+  var R=B.map(function(b){
+    var w=gen(b,t,i,"ف","ع","ل",0),U=parse(w),r=align(U,X);
+    var p2=U.map(function(u,k){var x=r.A[k];
+      if(u.f)return((x&&x!="_")?'<b class="r">'+x+'</b>':BL)+u.m;
+      return(x?u.c:BL)+u.m}).join("");
+    return {b:b,w:w,p2:p2,s:r.s};
+  });
+  var mx=Math.max.apply(null,R.map(function(r){return r.s}));
+  var rows=R.map(function(r){
+    return '<tr'+(r.s==mx?' class="hi"':'')+'><td class="bab">'+r.b.k+'<small>'+r.b.n+'</small></td><td class="p1">'+r.w+'</td><td class="p2">'+r.p2+'</td></tr>';
+  }).join("");
+  out.innerHTML='<div class="wrap"><table><thead><tr><th>C₃ — باب</th><th>Part 1 — وزن</th><th>Part 2 — جواب</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
+[sg,gd].forEach(function(e){e.addEventListener("change",render)});
+rt.addEventListener("input",render);
+render();
+</script>
+</body>
+</html>
